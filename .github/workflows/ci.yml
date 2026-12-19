@@ -40,7 +40,7 @@ jobs:
         run: bash .github/scripts/ci-scope.sh
       - name: Set up Go
         if: steps.scope.outputs.go == 'true' || steps.scope.outputs.workflows == 'true'
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
       # Rebuild the custom linter when its config or Go dependencies change.
@@ -110,7 +110,7 @@ jobs:
         run: git submodule update --init registries/default
       - name: Set up Go
         if: steps.scope.outputs.go == 'true'
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
       - name: Run race tests and coverage gates
@@ -189,7 +189,7 @@ jobs:
         run: bash .github/scripts/ci-scope.sh
       - name: Set up Go
         if: steps.scope.outputs.go == 'true'
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
       # The check runs the built binary with a PATH holding neither git nor gh.
